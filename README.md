@@ -170,12 +170,11 @@ curl -i -X POST http://localhost:8080/api/suma \
 ## 📸 Capturas de las pruebas
 
 > Agregar aquí las capturas de pantalla de las ejecuciones realizadas con
-> Postman / SoapUI / `curl`, por ejemplo:
->
-> - `docs/captura-soap-soapui.png`
-> - `docs/captura-rest-postman.png`
-> - `docs/captura-curl-soap.png`
-> - `docs/captura-curl-rest.png`
+> Postman / `curl`, por ejemplo:
+<img width="2438" height="500" alt="Curl SOAP" src="https://github.com/user-attachments/assets/27d60487-c6f8-4e1f-b842-7128bc9eb1c1" />
+<img width="2560" height="1506" alt="Postman ejemplo malo" src="https://github.com/user-attachments/assets/b8e5c895-498f-49ec-80ec-e3485f5834c2" />
+<img width="2560" height="1510" alt="Postman captura" src="https://github.com/user-attachments/assets/b0107bd2-fac1-4209-943e-3e0758fc6cda" />
+
 
 ---
 
