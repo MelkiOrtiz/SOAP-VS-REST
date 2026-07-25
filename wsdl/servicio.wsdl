@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Este archivo es una COPIA DE REFERENCIA del WSDL que Spring-WS genera
+  automaticamente en tiempo de ejecucion a partir del contrato XSD
+  (soap/src/main/resources/xsd/suma.xsd) y de la configuracion en
+  WebServiceConfig.java.
+
+  El WSDL "real" y siempre actualizado se obtiene con el servicio SOAP
+  corriendo, en:
+      http://localhost:8081/ws/suma.wsdl
+
+  Para regenerar/actualizar esta copia:
+      curl http://localhost:8081/ws/suma.wsdl -o wsdl/servicio.wsdl
+-->
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://comparacion.com/soap/suma"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  targetNamespace="http://comparacion.com/soap/suma">
+
+    <wsdl:types>
+        <xsd:schema targetNamespace="http://comparacion.com/soap/suma">
+            <xsd:element name="SumaRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="numero1" type="xsd:double"/>
+                        <xsd:element name="numero2" type="xsd:double"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="SumaResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="resultado" type="xsd:double"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </wsdl:types>
+
+    <wsdl:message name="SumaRequest">
+        <wsdl:part name="SumaRequest" element="tns:SumaRequest"/>
+    </wsdl:message>
+    <wsdl:message name="SumaResponse">
+        <wsdl:part name="SumaResponse" element="tns:SumaResponse"/>
+    </wsdl:message>
+
+    <wsdl:portType name="SumaPort">
+        <wsdl:operation name="Suma">
+            <wsdl:input message="tns:SumaRequest"/>
+            <wsdl:output message="tns:SumaResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="SumaPortSoap11" type="tns:SumaPort">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="Suma">
+            <soap:operation soapAction=""/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="SumaPortService">
+        <wsdl:port name="SumaPortSoap11" binding="tns:SumaPortSoap11">
+            <soap:address location="http://localhost:8081/ws"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

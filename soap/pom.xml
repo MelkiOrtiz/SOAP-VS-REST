@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.comparacion</groupId>
+    <artifactId>comparacion-soap-rest</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>soap</artifactId>
+  <packaging>jar</packaging>
+  <name>soap-servicio-suma</name>
+
+  <properties>
+    <jaxb2-maven-plugin.version>3.1.0</jaxb2-maven-plugin.version>
+  </properties>
+
+  <dependencies>
+    <!-- Spring Boot base para levantar el servidor embebido -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- Spring-WS: framework contract-first para SOAP -->
+    <dependency>
+      <groupId>org.springframework.ws</groupId>
+      <artifactId>spring-ws-core</artifactId>
+    </dependency>
+
+    <!-- Generacion del WSDL -->
+    <dependency>
+      <groupId>wsdl4j</groupId>
+      <artifactId>wsdl4j</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+
+      <!--
+        Genera las clases Java (SumaRequest, SumaResponse) a partir del
+        contrato XSD ubicado en src/main/resources/xsd/suma.xsd.
+        Esto es lo que hace que el enfoque sea "Contract First":
+        primero se define el contrato (XSD/WSDL) y luego se genera el codigo.
+      -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>jaxb2-maven-plugin</artifactId>
+        <version>${jaxb2-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>generar-clases-desde-xsd</id>
+            <goals>
+              <goal>xjc</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <sources>
+            <source>src/main/resources/xsd/suma.xsd</source>
+          </sources>
+          <packageName>com.comparacion.soap.model</packageName>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
